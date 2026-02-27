@@ -1,14 +1,26 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Slider } from '../components/Slider';
 import { SubscriptionCard } from '../components/SubscriptionCard';
-import { subscriptions } from '../data/subscriptions';
+import { getSubscriptions } from '../utils/dataFetcher';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 
 export function Home() {
+  const [subscriptions, setSubscriptions] = useState([]);
+  const [loading, setLoading] = useState(true);
+
   useEffect(() => {
     document.title = 'BoxHub - Home | Subscription Boxes';
     AOS.init({ duration: 1000 });
+
+    // Fetch subscriptions data
+    const loadSubscriptions = async () => {
+      const data = await getSubscriptions();
+      setSubscriptions(data);
+      setLoading(false);
+    };
+
+    loadSubscriptions();
   }, []);
 
   return (
@@ -60,13 +72,19 @@ export function Home() {
           <h2 className="text-4xl font-bold text-center mb-12">
             Our Subscription Services
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {subscriptions.map((subscription) => (
-              <div key={subscription.id} data-aos="fade-up">
-                <SubscriptionCard subscription={subscription} />
-              </div>
-            ))}
-          </div>
+          {loading ? (
+            <div className="flex justify-center items-center min-h-[400px]">
+              <div className="loading loading-spinner loading-lg"></div>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {subscriptions.map((subscription) => (
+                <div key={subscription.id} data-aos="fade-up">
+                  <SubscriptionCard subscription={subscription} />
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

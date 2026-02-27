@@ -2,34 +2,58 @@ import { useState, useEffect } from 'react';
 
 export function Slider() {
   const [activeSlide, setActiveSlide] = useState(0);
+  const [slides, setSlides] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  const slides = [
-    {
-      title: 'Discover Amazing Products',
-      subtitle: 'Curated subscription boxes delivered to your door',
-      bgColor: 'bg-gradient-to-r from-purple-500 to-pink-500',
-      image: 'https://images.unsplash.com/photo-1513885535751-59a686bb6ee5?w=800&h=400&fit=crop'
-    },
-    {
-      title: 'Monthly Surprises',
-      subtitle: 'Fresh and exciting items selected just for you',
-      bgColor: 'bg-gradient-to-r from-blue-500 to-cyan-500',
-      image: 'https://images.unsplash.com/photo-1506157786151-b8491531f063?w=800&h=400&fit=crop'
-    },
-    {
-      title: 'Join Our Community',
-      subtitle: 'Thousands of happy subscribers worldwide',
-      bgColor: 'bg-gradient-to-r from-green-500 to-teal-500',
-      image: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&h=400&fit=crop'
-    }
-  ];
+  // Fetch slides data from JSON file
+  useEffect(() => {
+    const fetchSlides = async () => {
+      try {
+        const response = await fetch('/data/slides.json');
+        if (!response.ok) {
+          throw new Error('Failed to fetch slides');
+        }
+        const data = await response.json();
+        setSlides(data);
+      } catch (error) {
+        console.error('Error loading slides:', error);
+        // Fallback data in case of error
+        setSlides([
+          {
+            title: 'Discover Amazing Products',
+            subtitle: 'Curated subscription boxes delivered to your door',
+            bgColor: 'bg-gradient-to-r from-purple-500 to-pink-500',
+            image: 'https://images.unsplash.com/photo-1513885535751-59a686bb6ee5?w=800&h=400&fit=crop'
+          }
+        ]);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchSlides();
+  }, []);
 
   useEffect(() => {
+    if (slides.length === 0) return;
+    
     const interval = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % slides.length);
     }, 5000);
     return () => clearInterval(interval);
-  }, []);
+  }, [slides.length]);
+
+  if (loading) {
+    return (
+      <div className="w-full h-96 md:h-screen flex items-center justify-center bg-base-200 rounded-lg">
+        <div className="loading loading-spinner loading-lg"></div>
+      </div>
+    );
+  }
+
+  if (slides.length === 0) {
+    return null;
+  }
 
   return (
     <div className="carousel w-full h-96 md:h-screen rounded-lg overflow-hidden">

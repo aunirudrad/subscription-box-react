@@ -1,6 +1,6 @@
 import { useState, useEffect, useContext } from 'react';
 import { useParams } from 'react-router-dom';
-import { subscriptions } from '../data/subscriptions';
+import { getSubscriptions } from '../utils/dataFetcher';
 import { AuthContext } from '../context/AuthContext';
 import { toast } from 'react-toastify';
 
@@ -11,13 +11,20 @@ export function SubscriptionDetails() {
   const [reviews, setReviews] = useState([]);
   const [review, setReview] = useState('');
   const [rating, setRating] = useState(5);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const found = subscriptions.find((s) => s.id === parseInt(id));
-    setSubscription(found);
-    if (found) {
-      document.title = `BoxHub - ${found.name}`;
-    }
+    const loadSubscription = async () => {
+      const subscriptions = await getSubscriptions();
+      const found = subscriptions.find((s) => s.id === parseInt(id));
+      setSubscription(found);
+      setLoading(false);
+      if (found) {
+        document.title = `BoxHub - ${found.name}`;
+      }
+    };
+
+    loadSubscription();
   }, [id]);
 
   const handleAddReview = (e) => {
@@ -41,7 +48,7 @@ export function SubscriptionDetails() {
     toast.success('Review added successfully!');
   };
 
-  if (!subscription) {
+  if (loading || !subscription) {
     return (
       <main className="min-h-screen flex items-center justify-center">
         <div className="loading loading-spinner loading-lg"></div>

@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Discover Amazing Products",
+    "subtitle": "Curated subscription boxes delivered to your door",
+    "bgColor": "bg-gradient-to-r from-purple-500 to-pink-500",
+    "image": "https://images.unsplash.com/photo-1513885535751-59a686bb6ee5?w=800&h=400&fit=crop"
+  },
+  {
+    "title": "Monthly Surprises",
+    "subtitle": "Fresh and exciting items selected just for you",
+    "bgColor": "bg-gradient-to-r from-blue-500 to-cyan-500",
+    "image": "https://images.unsplash.com/photo-1506157786151-b8491531f063?w=800&h=400&fit=crop"
+  },
+  {
+    "title": "Join Our Community",
+    "subtitle": "Thousands of happy subscribers worldwide",
+    "bgColor": "bg-gradient-to-r from-green-500 to-teal-500",
+    "image": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&h=400&fit=crop"
+  }
+]
