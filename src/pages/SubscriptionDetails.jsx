@@ -1,31 +1,20 @@
 import { useState, useEffect, useContext } from 'react';
-import { useParams } from 'react-router-dom';
-import { getSubscriptions } from '../utils/dataFetcher';
+import { useLoaderData } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import { toast } from 'react-toastify';
 
 export function SubscriptionDetails() {
-  const { id } = useParams();
+  const { subscription } = useLoaderData();
   const { user } = useContext(AuthContext);
-  const [subscription, setSubscription] = useState(null);
   const [reviews, setReviews] = useState([]);
   const [review, setReview] = useState('');
   const [rating, setRating] = useState(5);
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const loadSubscription = async () => {
-      const subscriptions = await getSubscriptions();
-      const found = subscriptions.find((s) => s.id === parseInt(id));
-      setSubscription(found);
-      setLoading(false);
-      if (found) {
-        document.title = `BoxHub - ${found.name}`;
-      }
-    };
-
-    loadSubscription();
-  }, [id]);
+    if (subscription) {
+      document.title = `BoxHub - ${subscription.name}`;
+    }
+  }, [subscription]);
 
   const handleAddReview = (e) => {
     e.preventDefault();
@@ -47,14 +36,6 @@ export function SubscriptionDetails() {
     setRating(5);
     toast.success('Review added successfully!');
   };
-
-  if (loading || !subscription) {
-    return (
-      <main className="min-h-screen flex items-center justify-center">
-        <div className="loading loading-spinner loading-lg"></div>
-      </main>
-    );
-  }
 
   return (
     <main className="min-h-screen bg-base-100 py-12">

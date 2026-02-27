@@ -1,33 +1,23 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
+import { useLoaderData } from 'react-router-dom';
 import { Slider } from '../components/Slider';
 import { SubscriptionCard } from '../components/SubscriptionCard';
-import { getSubscriptions } from '../utils/dataFetcher';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 
 export function Home() {
-  const [subscriptions, setSubscriptions] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const { subscriptions, slides } = useLoaderData();
 
   useEffect(() => {
     document.title = 'BoxHub - Home | Subscription Boxes';
     AOS.init({ duration: 1000 });
-
-    // Fetch subscriptions data
-    const loadSubscriptions = async () => {
-      const data = await getSubscriptions();
-      setSubscriptions(data);
-      setLoading(false);
-    };
-
-    loadSubscriptions();
   }, []);
 
   return (
     <main className="min-h-screen bg-base-50">
       {/* Slider Section */}
       <section className="mb-16">
-        <Slider />
+        <Slider slides={slides} />
       </section>
 
       {/* Why Choose Us Section */}
@@ -72,19 +62,13 @@ export function Home() {
           <h2 className="text-4xl font-bold text-center mb-12">
             Our Subscription Services
           </h2>
-          {loading ? (
-            <div className="flex justify-center items-center min-h-[400px]">
-              <div className="loading loading-spinner loading-lg"></div>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {subscriptions.map((subscription) => (
-                <div key={subscription.id} data-aos="fade-up">
-                  <SubscriptionCard subscription={subscription} />
-                </div>
-              ))}
-            </div>
-          )}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {subscriptions.map((subscription) => (
+              <div key={subscription.id} data-aos="fade-up">
+                <SubscriptionCard subscription={subscription} />
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -135,11 +119,11 @@ export function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 bg-gradient-to-r from-primary to-secondary text-white">
+      <section className="py-20 bg-black text-white">
         <div className="container text-center">
-          <h2 className="text-4xl font-bold mb-4">Ready to Join BoxHub?</h2>
-          <p className="text-lg mb-8">Subscribe today and get your first box at 20% off!</p>
-          <button className="btn btn-ghost text-white hover:bg-white hover:text-primary border-white">
+          <h2 className="text-5xl font-bold mb-4">Ready to Join BoxHub?</h2>
+          <p className="text-xl mb-8">Subscribe today and get your first box at 20% off!</p>
+          <button className="btn btn-lg bg-white text-black hover:bg-gray-200 border-none shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300">
             Start Your Journey
           </button>
         </div>

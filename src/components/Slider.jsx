@@ -1,38 +1,7 @@
 import { useState, useEffect } from 'react';
 
-export function Slider() {
+export function Slider({ slides = [] }) {
   const [activeSlide, setActiveSlide] = useState(0);
-  const [slides, setSlides] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  // Fetch slides data from JSON file
-  useEffect(() => {
-    const fetchSlides = async () => {
-      try {
-        const response = await fetch('/data/slides.json');
-        if (!response.ok) {
-          throw new Error('Failed to fetch slides');
-        }
-        const data = await response.json();
-        setSlides(data);
-      } catch (error) {
-        console.error('Error loading slides:', error);
-        // Fallback data in case of error
-        setSlides([
-          {
-            title: 'Discover Amazing Products',
-            subtitle: 'Curated subscription boxes delivered to your door',
-            bgColor: 'bg-gradient-to-r from-purple-500 to-pink-500',
-            image: 'https://images.unsplash.com/photo-1513885535751-59a686bb6ee5?w=800&h=400&fit=crop'
-          }
-        ]);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchSlides();
-  }, []);
 
   useEffect(() => {
     if (slides.length === 0) return;
@@ -43,16 +12,12 @@ export function Slider() {
     return () => clearInterval(interval);
   }, [slides.length]);
 
-  if (loading) {
+  if (slides.length === 0) {
     return (
       <div className="w-full h-96 md:h-screen flex items-center justify-center bg-base-200 rounded-lg">
         <div className="loading loading-spinner loading-lg"></div>
       </div>
     );
-  }
-
-  if (slides.length === 0) {
-    return null;
   }
 
   return (
